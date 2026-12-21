@@ -1,21 +1,189 @@
-<section id="weather">
-  <h2>Weather Forecast</h2>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karthik Travels | Explore The World</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-  <input
-    type="text"
-    id="cityInput"
-    placeholder="Enter city name"
-  />
+<header class="navbar">
+  <a class="brand" href="#">
+    <span class="brand-icon">✈</span>
+    <span>KARTHIK<small>TRAVELS</small></span>
+  </a>
 
-  <button onclick="getCityWeather()">
-    Search City
-  </button>
+  <nav>
+    <a class="active" href="#">⌂ Home</a>
+    <a href="#destinations">Destinations⌄</a>
+    <a href="#booking">Hotels</a>
+    <a href="#booking">Flights</a>
+    <a href="#booking">Food</a>
+    <a href="#destinations">Packages⌄</a>
+    <a href="#tools">More⌄</a>
+  </nav>
 
-  <button onclick="getCurrentWeather()">
-    📍 Current Location
-  </button>
+  <div class="nav-actions">
+    <button onclick="toggleTheme()">☾</button>
+    <button onclick="alert('Wishlist coming soon!')">♡</button>
+    <button onclick="alert('Login feature coming soon!')">👤 Login / Signup</button>
+  </div>
+</header>
 
-  <div id="weatherResult">
-    Weather details will appear here.
+<main>
+<section class="hero">
+  <div class="hero-copy">
+    <h2>Explore the World with</h2>
+    <h1>Karthik Travels</h1>
+    <p>Dream • Plan • Travel • Repeat</p>
+    <a href="#destinations" class="outline-btn">Explore More →</a>
   </div>
 </section>
+
+<section class="booking" id="booking">
+  <div class="booking-tabs">
+    <button class="selected">✈ Flights</button>
+    <button>▣ Hotels</button>
+    <button>♨ Food</button>
+    <button>▣ Packages</button>
+    <button>♥ Honeymoon</button>
+  </div>
+
+  <div class="booking-form">
+    <label>From
+      <input placeholder="📍 Enter departure city">
+    </label>
+    <label>To
+      <input placeholder="📍 Enter destination">
+    </label>
+    <label>Departure
+      <input type="date">
+    </label>
+    <label>Return
+      <input type="date">
+    </label>
+    <label>Travelers
+      <select>
+        <option>1 Traveler</option>
+        <option>2 Travelers</option>
+        <option>3 Travelers</option>
+        <option>4 Travelers</option>
+      </select>
+    </label>
+    <button class="search-btn" onclick="alert('Connect a booking provider to search available flights.')">⌕ Search</button>
+  </div>
+</section>
+
+<section class="discovery" id="tools">
+  <div class="world-panel">
+    <h2>Discover<br>Popular Destinations</h2>
+    <p>Explore amazing places across<br>the globe</p>
+    <a href="#destinations">View World Map →</a>
+  </div>
+
+  <div class="tools-grid">
+    <button onclick="openWeather()">
+      <span>🌍</span><b>Live Map</b><small>Explore locations<br>in 3D map</small>
+    </button>
+    <button onclick="openWeather()">
+      <span>🌤️</span><b>Weather</b><small>Check weather<br>anywhere</small>
+    </button>
+    <button onclick="alert('Currency converter coming soon!')">
+      <span>💱</span><b>Currency Converter</b><small>Convert all currencies</small>
+    </button>
+    <button onclick="alert('Trip planner coming soon!')">
+      <span>🗓️</span><b>Trip Planner</b><small>Plan your perfect trip</small>
+    </button>
+    <button onclick="alert('Reviews coming soon!')">
+      <span>⭐</span><b>Reviews</b><small>Read & share reviews</small>
+    </button>
+    <button onclick="alert('Wishlist coming soon!')">
+      <span>❤️</span><b>Wishlist</b><small>Save your dreams</small>
+    </button>
+    <button onclick="alert('Booking history coming soon!')">
+      <span>🕒</span><b>Booking History</b><small>View past bookings</small>
+    </button>
+    <button onclick="alert('Chatbot coming soon!')">
+      <span>🤖</span><b>Chatbot</b><small>Get instant help</small>
+    </button>
+  </div>
+</section>
+
+<section class="packages" id="destinations">
+  <div class="section-heading">
+    <h2>✈ Top Travel Packages</h2>
+    <p>Handpicked travel packages for you</p>
+  </div>
+
+  <div class="package-layout">
+    <div class="destination-grid">
+      <article class="destination-card">
+        <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=700" alt="Bali">
+        <div><h3>Bali, Indonesia</h3><b>📍 ₹49,999</b></div>
+      </article>
+      <article class="destination-card">
+        <img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=700" alt="Switzerland">
+        <div><h3>Switzerland</h3><b>📍 ₹89,999</b></div>
+      </article>
+      <article class="destination-card">
+        <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=700" alt="Dubai">
+        <div><h3>Dubai</h3><b>📍 ₹69,999</b></div>
+      </article>
+      <article class="destination-card">
+        <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=700" alt="Goa">
+        <div><h3>Goa</h3><b>📍 ₹29,999</b></div>
+      </article>
+    </div>
+
+    <aside class="budget-card">
+      <h3>▦ Trip Budget Calculator</h3>
+      <label>Budget: <span id="budgetValue">₹50,000</span></label>
+      <input type="range" id="budget" min="5000" max="200000" step="5000" value="50000">
+      <label>Trip Type</label>
+      <select id="tripType">
+        <option>International</option>
+        <option>Domestic</option>
+      </select>
+      <button onclick="calculateBudget()">Calculate Budget</button>
+      <p id="budgetResult"></p>
+      <div class="budget-banner">
+        <b>Dream Big... ✈<br>Travel Far!</b>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<footer>
+  <h2>✈ KARTHIK TRAVELS</h2>
+  <p>Dream • Plan • Travel • Repeat</p>
+  <p>© 2026 Karthik Travels. All rights reserved.</p>
+</footer>
+</main>
+
+<!-- WEATHER WINDOW -->
+<div class="weather-modal" id="weatherModal">
+  <div class="weather-box">
+    <button class="close-btn" onclick="closeWeather()">✕</button>
+    <div class="weather-icon">🌤️</div>
+    <h2>Weather Forecast</h2>
+    <p>Find live weather for any destination</p>
+
+    <div class="weather-search">
+      <input id="cityInput" placeholder="Enter city name">
+      <button onclick="getCityWeather()">Search</button>
+    </div>
+
+    <button class="current-location" onclick="getCurrentWeather()">
+      📍 Use My Current Location
+    </button>
+
+    <div id="weatherResult">
+      Enter a city or select your current location.
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
