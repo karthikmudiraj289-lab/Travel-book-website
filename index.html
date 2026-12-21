@@ -1,210 +1,37 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Karthik Travels</title>
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
+<section class="weather-section" id="weather">
+  <div class="weather-card">
+    <h2>🌤️ Live Weather</h2>
+    <p>Check weather anywhere in the world</p>
 
-<header class="hero" id="home">
-<nav class="navbar">
-<a class="brand" href="#home">
-<span class="brand-mark">✈</span>
-<span>KARTHIK<small>TRAVELS</small></span>
-</a>
+    <div class="weather-search">
+      <input
+        type="text"
+        id="cityInput"
+        placeholder="Enter city name..."
+      >
+      <button id="weatherSearch">Search</button>
+    </div>
 
-<button class="menu-toggle" id="menuToggle">☰</button>
+    <p id="weatherStatus">Search a city to see live weather.</p>
 
-<div class="nav-links" id="navLinks">
-<a href="#home">⌂ Home</a>
-<a href="#destinations">Destinations⌄</a>
-<a href="#hotels">Hotels</a>
-<a href="#booking">Flights</a>
-<a href="#food">Food</a>
-<a href="#packages">Packages⌄</a>
-<a href="#more">More⌄</a>
-</div>
+    <div id="weatherResult" class="weather-result" hidden>
+      <h3 id="weatherCity"></h3>
+      <div id="weatherIcon">🌤️</div>
+      <h1 id="temperature">--°C</h1>
+      <p id="weatherDescription"></p>
 
-<div class="nav-actions">
-<button class="round-glass" id="themeToggle">☾</button>
-<button class="round-glass" id="wishlistButton">♡<i>2</i></button>
-<button class="login-button" id="loginButton">👤 Login / Signup⌄</button>
-</div>
-</nav>
+      <div class="weather-details">
+        <span>💧 Humidity: <b id="humidity">--</b></span>
+        <span>💨 Wind: <b id="wind">--</b></span>
+        <span>🌡️ Feels like: <b id="feelsLike">--</b></span>
+      </div>
+    </div>
 
-<div class="hero-copy">
-<p class="script-line">Explore the World with</p>
-<h1>Karthik Travels</h1>
-<p class="tagline">Dream · Plan · Travel · Repeat</p>
-<a class="explore-button" href="#destinations">Explore More →</a>
-<div class="hero-plane">✈</div>
-</div>
-
-<div class="slider-dots">
-<span class="active"></span><span></span><span></span>
-</div>
-
-<section class="booking" id="booking">
-<div class="booking-tabs">
-<button class="tab active" data-kind="Flights">✈ Flights</button>
-<button class="tab" data-kind="Hotels">▣ Hotels</button>
-<button class="tab" data-kind="Food">♨ Food</button>
-<button class="tab" data-kind="Packages">▣ Packages</button>
-<button class="tab" data-kind="Honeymoon">♥ Honeymoon</button>
-</div>
-
-<form class="booking-form" id="bookingForm">
-<label class="input-group"><b>From</b><span>📍 <input required placeholder="Enter departure city"></span></label>
-<label class="input-group"><b>To</b><span>📍 <input required placeholder="Enter destination"></span></label>
-<label class="input-group"><b>Departure</b><span>▦ <input type="date" required></span></label>
-<label class="input-group"><b>Return</b><span>▦ <input type="date"></span></label>
-<label class="input-group travelers"><b>Travelers</b><span>♟
-<select>
-<option>1 Traveler</option>
-<option>2 Travelers</option>
-<option>3 Travelers</option>
-<option>4 Travelers</option>
-<option>5+ Travelers</option>
-</select></span></label>
-<button class="search-button" type="submit">⌕ Search</button>
-</form>
+    <small>
+      Weather data by
+      <a href="https://open-meteo.com/" target="_blank">
+        Open-Meteo
+      </a>
+    </small>
+  </div>
 </section>
-</header>
-
-<main class="page-content">
-<section class="discover-panel glass-panel" id="more">
-
-<div class="discover-intro">
-<h2>Discover<br>Popular Destinations</h2>
-<p>Explore amazing places across<br>the globe</p>
-<a class="map-button" href="#destinations">View World Map →</a>
-</div>
-
-<div class="world-map-wrap">
-<img src="https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg" alt="World map">
-<span class="map-pin pin-one">📍</span>
-<span class="map-pin pin-two">📍</span>
-<span class="map-pin pin-three">📍</span>
-<span class="map-pin pin-four">📍</span>
-<span class="map-pin pin-five">📍</span>
-</div>
-
-<div class="panel-divider"></div>
-
-<div class="quick-tools">
-<button class="quick-tool" data-message="Connect Maps API for live 3D locations.">
-<strong>🌍</strong><b>Live Map</b><small>Explore locations<br>in 3D map</small>
-</button>
-<button class="quick-tool" data-message="Connect a weather API for live weather.">
-<strong>🌤️</strong><b>Weather</b><small>Check weather<br>anywhere</small>
-</button>
-<button class="quick-tool" data-message="Currency converter selected.">
-<strong>💱</strong><b>Currency Converter</b><small>Convert all currencies</small>
-</button>
-<button class="quick-tool" data-message="Trip planner selected.">
-<strong>🗓️</strong><b>Trip Planner</b><small>Plan your perfect trip</small>
-</button>
-<button class="quick-tool" data-message="Reviews section selected.">
-<strong>⭐</strong><b>Reviews</b><small>Read & share reviews</small>
-</button>
-<button class="quick-tool" data-message="Wishlist opened.">
-<strong>💗</strong><b>Wishlist</b><small>Save your dreams</small>
-</button>
-<button class="quick-tool" data-message="Sign in to see booking history.">
-<strong>🕘</strong><b>Booking History</b><small>View past bookings</small>
-</button>
-<button class="quick-tool" data-message="Connect an AI service to enable chatbot.">
-<strong>🤖</strong><b>Chatbot</b><small>Get instant help</small>
-</button>
-</div>
-</section>
-
-<div class="section-heading" id="destinations">
-<div>
-<h2><span>✈</span> Top Travel Packages</h2>
-<p>Handpicked travel packages for you</p>
-</div>
-<a href="#packages">View all →</a>
-</div>
-
-<section class="lower-layout" id="packages">
-<div class="destination-grid">
-
-<article class="destination-card">
-<img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=85" alt="Bali">
-<div class="destination-info">
-<h3>Bali, Indonesia</h3>
-<p>📍 ₹ 49,999</p>
-<button data-place="Bali, Indonesia">➜</button>
-</div>
-</article>
-
-<article class="destination-card">
-<img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=800&q=85" alt="Switzerland">
-<div class="destination-info">
-<h3>Switzerland</h3>
-<p>📍 ₹ 89,999</p>
-<button data-place="Switzerland">➜</button>
-</div>
-</article>
-
-<article class="destination-card">
-<img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=85" alt="Dubai">
-<div class="destination-info">
-<h3>Dubai</h3>
-<p>📍 ₹ 69,999</p>
-<button data-place="Dubai">➜</button>
-</div>
-</article>
-
-<article class="destination-card">
-<img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=800&q=85" alt="Goa">
-<div class="destination-info">
-<h3>Goa</h3>
-<p>📍 ₹ 29,999</p>
-<button data-place="Goa">➜</button>
-</div>
-</article>
-
-</div>
-
-<aside class="budget-card glass-panel" id="planner">
-<h3>▦ Trip Budget Calculator</h3>
-<label>Budget: <output id="budgetOutput">₹50,000</output></label>
-<input id="budget" type="range" min="5000" max="300000" step="5000" value="50000">
-<label for="tripType">Trip Type:</label>
-<select id="tripType">
-<option>International</option>
-<option>Domestic</option>
-<option>Honeymoon</option>
-<option>Family</option>
-</select>
-<button class="calculate-button" id="calculateButton">Calculate Budget</button>
-<p class="budget-result" id="budgetResult">Dream Big... ✈<br>Travel Far!</p>
-</aside>
-</section>
-
-<section class="more-sections">
-<article id="hotels">
-<h3>🏨 Hotels</h3>
-<p>Find a comfortable stay for your next journey.</p>
-</article>
-<article id="food">
-<h3>🍽️ Food & Restaurants</h3>
-<p>Explore local food and restaurants.</p>
-</article>
-<article>
-<h3>💱 Currency Converter</h3>
-<p>Currency conversion feature.</p>
-</article>
-</section>
-</main>
-
-<footer>© 2026 Karthik Travels · Dream · Plan · Travel · Repeat</footer>
-<div class="toast" id="toast"></div>
-
-<script src="script.js"></script>
-</body>
-</html>
