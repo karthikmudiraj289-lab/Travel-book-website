@@ -1,13 +1,225 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Travel Website</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Karthik Travels | Travel Booking</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <h1>Welcome to Travel Website</h1>
-    <p>Explore the world with us!</p>
 
-    <script src="script.js"></script>
+<body>
+
+<header>
+    <nav class="navbar">
+        <h2 class="logo">KARTHIK <span>TRAVELS</span></h2>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#destinations">Destinations</a></li>
+            <li><a href="#packages">Packages</a></li>
+            <li><a href="#booking">Booking</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- HOME SECTION -->
+
+<section id="home" class="hero">
+
+    <div class="hero-content">
+        <h3>WELCOME TO KARTHIK TRAVELS</h3>
+
+        <h1>Explore The World<br>
+        With <span>Karthik Travels</span></h1>
+
+        <p>Discover beautiful destinations and
+        create unforgettable memories.</p>
+
+        <a href="#destinations" class="btn">
+            Explore Now
+        </a>
+    </div>
+
+</section>
+
+<!-- ABOUT SECTION -->
+
+<section id="about" class="about">
+
+    <h2>About Karthik Travels</h2>
+
+    <p>
+        Welcome to Karthik Travels!
+        We help travelers discover beautiful
+        destinations and enjoy memorable journeys.
+        Our goal is to make your travel experience
+        comfortable, exciting and unforgettable.
+    </p>
+
+</section>
+
+<!-- DESTINATIONS -->
+
+<section id="destinations">
+
+    <h2>Popular Destinations</h2>
+
+    <div class="destination-container">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?w=600" alt="Bali">
+            <h3>Bali</h3>
+            <p>Beautiful beaches and nature.</p>
+            <h4>Starting ₹12,999</h4>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=600" alt="Manali">
+            <h3>Manali</h3>
+            <p>Enjoy mountains and snowfall.</p>
+            <h4>Starting ₹8,999</h4>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=600" alt="New York">
+            <h3>New York</h3>
+            <p>Experience city life.</p>
+            <h4>Starting ₹35,999</h4>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=600" alt="Taj Mahal">
+            <h3>Agra</h3>
+            <p>Explore India's beautiful heritage.</p>
+            <h4>Starting ₹5,999</h4>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?w=600" alt="Mountain travel">
+            <h3>Switzerland</h3>
+            <p>Beautiful mountains and lakes.</p>
+            <h4>Starting ₹45,999</h4>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600" alt="Dubai">
+            <h3>Dubai</h3>
+            <p>Luxury shopping and adventures.</p>
+            <h4>Starting ₹25,999</h4>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PACKAGES -->
+
+<section id="packages" class="packages">
+
+    <h2>Our Travel Packages</h2>
+
+    <div class="destination-container">
+
+        <div class="package-card">
+            <h3>Basic Package</h3>
+            <h1>₹4,999</h1>
+            <p>2 Days / 1 Night</p>
+            <p>Accommodation</p>
+            <p>Local Sightseeing</p>
+            <a href="#booking" class="btn">Book Now</a>
+        </div>
+
+        <div class="package-card">
+            <h3>Premium Package</h3>
+            <h1>₹9,999</h1>
+            <p>4 Days / 3 Nights</p>
+            <p>Hotel Accommodation</p>
+            <p>Food & Sightseeing</p>
+            <a href="#booking" class="btn">Book Now</a>
+        </div>
+
+        <div class="package-card">
+            <h3>Luxury Package</h3>
+            <h1>₹19,999</h1>
+            <p>7 Days / 6 Nights</p>
+            <p>Luxury Hotels</p>
+            <p>Premium Travel</p>
+            <a href="#booking" class="btn">Book Now</a>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- BOOKING FORM -->
+
+<section id="booking" class="booking">
+
+    <h2>Book Your Trip</h2>
+
+    <form id="bookingForm">
+
+        <input type="text" id="name"
+        placeholder="Enter Your Name" required>
+
+        <input type="email" id="email"
+        placeholder="Enter Your Email" required>
+
+        <input type="tel" id="phone"
+        placeholder="Enter Phone Number"
+        pattern="[0-9]{10}" required>
+
+        <select id="destination" required>
+            <option value="">Choose Destination</option>
+            <option>Bali</option>
+            <option>Manali</option>
+            <option>New York</option>
+            <option>Agra</option>
+            <option>Switzerland</option>
+            <option>Dubai</option>
+        </select>
+
+        <input type="date" id="date" required>
+
+        <input type="number" id="people"
+        placeholder="Number of Travelers"
+        min="1" required>
+
+        <button type="submit">Confirm Booking</button>
+
+    </form>
+
+    <p id="message"></p>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact" class="contact">
+
+    <h2>Contact Karthik Travels</h2>
+
+    <p>Email: karthik@example.com</p>
+
+    <p>Phone: Add Your Phone Number</p>
+
+    <p>Location: India</p>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <h2>KARTHIK TRAVELS</h2>
+    <p>Explore The World | Enjoy Your Journey</p>
+    <p>© 2026 Karthik Travels. All Rights Reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+
 </body>
 </html>
