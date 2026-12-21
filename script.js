@@ -1,33 +1,94 @@
-const bookingForm = document.getElementById("bookingForm");
+import * as THREE from
+  "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
 
-bookingForm.addEventListener("submit", function(event) {
+// 3D Earth
+const globe = document.getElementById("globe");
 
-    event.preventDefault();
+if (globe) {
+  const scene = new THREE.Scene();
 
-    const name = document.getElementById("name").value;
-    const email = document.getElementById("email").value;
-    const phone = document.getElementById("phone").value;
-    const destination = document.getElementById("destination").value;
-    const date = document.getElementById("date").value;
-    const people = document.getElementById("people").value;
+  const camera = new THREE.PerspectiveCamera(
+    45,
+    globe.clientWidth / globe.clientHeight,
+    0.1,
+    100
+  );
+  camera.position.z = 3;
 
-    const message = document.getElementById("message");
+  const renderer = new THREE.WebGLRenderer({
+    antialias: true,
+    alpha: true
+  });
 
-    message.textContent =
-        "Thank you " + name +
-        "! Your travel request to " + destination +
-        " for " + people + " traveler(s) has been received.";
+  renderer.setSize(globe.clientWidth, globe.clientHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  globe.appendChild(renderer.domElement);
 
-    console.log("Karthik Travels Booking");
-    console.log("Name: " + name);
-    console.log("Email: " + email);
-    console.log("Phone: " + phone);
-    console.log("Destination: " + destination);
-    console.log("Date: " + date);
-    console.log("Travelers: " + people);
+  const geometry = new THREE.SphereGeometry(1, 64, 64);
 
-    bookingForm.reset();
+  const texture = new THREE.TextureLoader().load(
+    "https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg"
+  );
 
+  const material = new THREE.MeshStandardMaterial({
+    map: texture
+  });
+
+  const earth = new THREE.Mesh(geometry, material);
+  scene.add(earth);
+
+  const light = new THREE.DirectionalLight(0xffffff, 3);
+  light.position.set(3, 2, 3);
+  scene.add(light);
+
+  scene.add(new THREE.AmbientLight(0xffffff, 0.5));
+
+  function animate() {
+    requestAnimationFrame(animate);
+    earth.rotation.y += 0.002;
+    renderer.render(scene, camera);
+  }
+
+  animate();
+
+  window.addEventListener("resize", () => {
+    const width = globe.clientWidth;
+    const height = globe.clientHeight;
+
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+    renderer.setSize(width, height);
+  });
+}
+
+// Mobile menu
+const menuBtn = document.getElementById("menuBtn");
+const menu = document.getElementById("menu");
+
+menuBtn.addEventListener("click", () => {
+  menu.classList.toggle("active");
 });
 
-console.log("Welcome to Karthik Travels!");
+// Booking demo
+const form = document.getElementById("bookingForm");
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const name = document.getElementById("name").value;
+  const destination =
+    document.getElementById("destination").value;
+
+  document.getElementById("message").textContent =
+    `Thank you ${name}! Your ${destination} trip request is received.`;
+
+  form.reset();
+});
+
+// Date restriction
+document.getElementById("date").min =
+  new Date().toISOString().split("T")[0];
+
+// Footer year
+document.getElementById("year").textContent =
+  new Date().getFullYear();
