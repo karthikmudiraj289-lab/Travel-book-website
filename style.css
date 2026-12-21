@@ -1,9 +1,281 @@
-body {
-    background-color: lightblue;
-    text-align: center;
-    font-family: Arial;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
 }
 
-h1 {
-    color: blue;
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f8fc;
+    color: #222;
+}
+
+header {
+    background: #082b45;
+    padding: 20px 7%;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: white;
+    font-size: 25px;
+}
+
+.logo span {
+    color: #00d4ff;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav ul li a:hover {
+    color: #00d4ff;
+}
+
+/* HOME */
+
+.hero {
+    min-height: 550px;
+    background:
+    linear-gradient(#001d35aa, #001d35aa),
+    url("https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1600")
+    center/cover;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 30px;
+}
+
+.hero h3 {
+    color: #00d4ff;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #00d4ff;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.btn {
+    display: inline-block;
+    background: #00a6cf;
+    color: white;
+    padding: 13px 25px;
+    margin-top: 25px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: #087ba5;
+}
+
+/* COMMON SECTIONS */
+
+section {
+    padding: 65px 8%;
+    text-align: center;
+}
+
+section h2 {
+    font-size: 32px;
+    color: #083b5c;
+    margin-bottom: 35px;
+}
+
+/* ABOUT */
+
+.about p {
+    max-width: 800px;
+    margin: auto;
+    font-size: 18px;
+    line-height: 1.9;
+}
+
+/* DESTINATIONS */
+
+.destination-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    width: 280px;
+    padding-bottom: 20px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px #0002;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.card h3 {
+    color: #087ba5;
+    margin: 15px;
+}
+
+.card p {
+    margin-bottom: 12px;
+}
+
+.card h4 {
+    color: #087ba5;
+}
+
+/* PACKAGES */
+
+.packages {
+    background: #eaf5fc;
+}
+
+.package-card {
+    background: white;
+    width: 280px;
+    padding: 30px 20px;
+    border-radius: 12px;
+    box-shadow: 0 5px 18px #0002;
+}
+
+.package-card h3 {
+    color: #087ba5;
+    margin-bottom: 20px;
+}
+
+.package-card h1 {
+    color: #083b5c;
+    margin-bottom: 20px;
+}
+
+.package-card p {
+    margin: 12px 0;
+}
+
+/* BOOKING */
+
+.booking form {
+    max-width: 500px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.booking input,
+.booking select {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 16px;
+}
+
+.booking button {
+    padding: 15px;
+    border: none;
+    border-radius: 7px;
+    background: #087ba5;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.booking button:hover {
+    background: #083b5c;
+}
+
+#message {
+    margin-top: 20px;
+    color: green;
+    font-weight: bold;
+}
+
+/* CONTACT */
+
+.contact {
+    background: #eaf5fc;
+}
+
+.contact p {
+    margin: 15px;
+    font-size: 17px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #082b45;
+    color: white;
+    padding: 30px;
+    text-align: center;
+    line-height: 2;
+}
+
+footer h2 {
+    color: #00d4ff;
+}
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+
+    .navbar {
+        justify-content: center;
+    }
+
+    nav ul {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    section {
+        padding: 45px 5%;
+    }
+
 }
