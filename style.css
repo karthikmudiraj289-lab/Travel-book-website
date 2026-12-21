@@ -1,331 +1,86 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,600;1,700&display=swap');
-
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:#052b49;color:#fff;font-family:Inter,Arial,sans-serif}
-button,input,select{font:inherit}
-
-.hero{
- min-height:445px;
- position:relative;
- isolation:isolate;
- background:linear-gradient(180deg,rgba(0,24,48,.25),rgba(0,30,52,.1) 48%,rgba(0,35,58,.5)),url('https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=2200&q=90') center 48%/cover no-repeat;
-}
-.hero:before{
- content:"";position:absolute;inset:0;z-index:-1;
- background:linear-gradient(90deg,rgba(0,23,45,.42),transparent 72%);
+.weather-section {
+  padding: 25px 2%;
 }
 
-.navbar{
- height:62px;padding:0 3%;display:flex;
- align-items:center;justify-content:space-between;
- gap:18px;background:rgba(0,24,46,.43);
- border-bottom:1px solid #ffffff22;
- backdrop-filter:blur(12px);position:relative;z-index:5;
+.weather-card {
+  max-width: 700px;
+  margin: auto;
+  padding: 25px;
+  text-align: center;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #075985, #062b50, #102d55);
+  border: 1px solid #ffffff35;
+  box-shadow: 0 15px 40px #0018;
+  color: white;
 }
-.brand{
- display:flex;align-items:center;gap:9px;
- text-decoration:none;color:#fff;font-size:22px;
- font-weight:900;letter-spacing:.5px;white-space:nowrap;
-}
-.brand-mark{font-size:36px;color:#22d2ff}
-.brand small{
- display:block;text-align:center;color:#27caff;
- font-size:9px;letter-spacing:4px;
-}
-.nav-links{
- display:flex;align-items:center;
- gap:clamp(12px,2.4vw,35px);height:100%;
-}
-.nav-links a{
- height:100%;display:flex;align-items:center;
- color:#fff;text-decoration:none;font-size:13px;
- font-weight:700;white-space:nowrap;
- border-bottom:2px solid transparent;
-}
-.nav-links a:hover,.nav-links a.selected{border-color:#08a9ff}
-.nav-actions{display:flex;align-items:center;gap:9px}
-.round-glass,.login-button{
- color:#fff;background:#ffffff20;
- border:1px solid #ffffff20;
-}
-.round-glass{
- width:38px;height:38px;border-radius:50%;
- font-size:20px;position:relative;
-}
-.round-glass i{
- position:absolute;right:-2px;top:-4px;
- font-size:10px;font-style:normal;
- background:#f33b58;border-radius:50%;padding:2px 5px;
-}
-.login-button{
- border-radius:24px;padding:7px 13px;
- font-size:12px;font-weight:700;
-}
-.avatar{
- display:inline-grid;place-items:center;
- background:#eaf3ff;border-radius:50%;
- width:27px;height:27px;
-}
-.menu-toggle{display:none}
 
-.hero-copy{
- max-width:1250px;margin:auto;
- padding:24px 7% 85px;position:relative;
+.weather-card h2 {
+  font-size: 26px;
+  margin: 0 0 8px;
 }
-.script-line{
- font-family:'Playfair Display',Georgia,serif;
- font-style:italic;font-size:clamp(27px,4.2vw,52px);
- margin:0 0 -5px;text-shadow:0 3px 15px #001;
-}
-.hero-copy h1{
- font-family:'Playfair Display',Georgia,serif;
- font-style:italic;color:#ffc928;
- font-size:clamp(46px,6vw,76px);
- line-height:1.02;margin:0;
- text-shadow:0 4px 18px #001;
-}
-.tagline{margin:13px 0 17px 6%;font-weight:700;font-size:15px}
-.explore-button,.map-button{
- display:inline-block;text-decoration:none;color:#fff;
- border:1px solid #ffffffaa;background:#ffffff13;
- border-radius:25px;padding:9px 19px;
- font-size:12px;font-weight:700;margin-left:6%;
-}
-.hero-plane{
- position:absolute;right:22%;top:22px;
- font-size:clamp(60px,8vw,105px);
- filter:drop-shadow(0 12px 9px #0019);
- animation:planeFloat 5.5s ease-in-out infinite alternate;
-}
-@keyframes planeFloat{
- to{transform:translate(28px,-12px) rotate(-5deg)}
-}
-.slider-dots{
- position:absolute;bottom:104px;left:50%;
- display:flex;gap:10px;
-}
-.slider-dots span{
- width:6px;height:6px;border-radius:50%;
- background:#ffffffb0;
-}
-.slider-dots span.active{background:#06aaff;width:9px;height:9px}
 
-.booking{
- max-width:1260px;margin:-4px auto 0;
- padding:0 18px;position:relative;z-index:2;
+.weather-search {
+  display: flex;
+  gap: 10px;
+  margin: 22px auto;
 }
-.booking-tabs{
- display:flex;gap:2px;width:max-content;max-width:100%;
- overflow:auto;background:rgba(0,28,52,.83);
- padding:5px 5px 0;border-radius:13px 13px 0 0;
-}
-.tab{
- border:0;background:transparent;color:#fff;
- font-weight:800;font-size:13px;
- padding:12px 22px;border-radius:10px 10px 0 0;
- white-space:nowrap;
-}
-.tab.active{background:#087cf0}
-.booking-form{
- display:grid;
- grid-template-columns:1.12fr 1.12fr .88fr .88fr .8fr auto;
- gap:10px;align-items:end;padding:13px;
- background:rgba(242,249,255,.91);color:#182e43;
- border-radius:0 14px 14px 14px;
- box-shadow:0 10px 28px #0017;
-}
-.input-group{min-width:0;display:block;font-size:12px}
-.input-group b{display:block;margin:0 0 7px 5px}
-.input-group span{
- display:flex;align-items:center;gap:7px;
- background:#e2edf7;border-radius:10px;
- padding:0 10px;min-height:37px;
-}
-.input-group input,.input-group select{
- width:100%;min-width:0;border:0;outline:0;
- background:transparent;color:#26394c;
- font-size:12px;padding:10px 0;
-}
-.search-button,.calculate-button{
- border:0;border-radius:12px;background:#075bc4;
- color:#fff;font-weight:800;padding:13px 23px;
-}
-.search-button:hover,.calculate-button:hover{background:#087cf0}
 
-.page-content{
- padding:14px 2% 45px;
- background:linear-gradient(180deg,#064064,#052b49 42%,#031e35);
+.weather-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px;
+  border: 0;
+  border-radius: 10px;
+  outline: none;
 }
-.glass-panel{
- background:rgba(3,31,56,.77);
- border:1px solid #ffffff19;
- box-shadow:0 12px 35px #0016;
- backdrop-filter:blur(14px);
- border-radius:22px;
-}
-.discover-panel{
- display:grid;
- grid-template-columns:.8fr 1.2fr 1px 2fr;
- gap:18px;align-items:center;
- padding:16px 22px;min-height:190px;
-}
-.discover-intro h2{font-size:23px;line-height:1.08;margin:0 0 10px}
-.discover-intro p{font-size:13px;line-height:1.4;margin:0 0 13px;color:#e3edf6}
-.map-button{margin:0;padding:9px 15px}
-.world-map-wrap{position:relative;min-width:0}
-.world-map-wrap img{
- display:block;width:100%;height:160px;
- object-fit:contain;
- filter:invert(64%) sepia(90%) saturate(1200%) hue-rotate(165deg) drop-shadow(0 0 8px #009cff);
-}
-.map-pin{position:absolute;font-size:18px}
-.pin-one{left:19%;top:28%}
-.pin-two{left:22%;top:38%}
-.pin-three{left:36%;top:65%}
-.pin-four{left:70%;top:25%}
-.pin-five{right:10%;bottom:17%}
-.panel-divider{height:145px;background:#ffffff75}
 
-.quick-tools{
- display:grid;grid-template-columns:repeat(4,minmax(75px,1fr));
- gap:7px 12px;
+.weather-search button {
+  border: 0;
+  padding: 12px 22px;
+  border-radius: 10px;
+  background: #0798ff;
+  color: white;
+  font-weight: bold;
 }
-.quick-tool{
- border:0;border-radius:12px;background:transparent;
- color:#fff;min-width:0;padding:5px 2px;
- text-align:center;transition:.2s;
-}
-.quick-tool:hover{background:#ffffff16;transform:translateY(-3px)}
-.quick-tool strong{display:block;font-size:26px;margin-bottom:2px}
-.quick-tool b{display:block;font-size:12px}
-.quick-tool small{display:block;color:#d1e2ef;font-size:10px;line-height:1.2;margin-top:2px}
 
-.section-heading{
- display:flex;justify-content:space-between;
- align-items:end;margin:15px 2px 12px;
+.weather-result {
+  padding: 15px;
 }
-.section-heading h2{font-size:21px;margin:0}
-.section-heading h2 span{color:#13c6ff}
-.section-heading p{font-size:12px;color:#c6d8e7;margin:3px 0 0 42px}
-.section-heading>a{color:#8bd7ff;text-decoration:none;font-size:12px}
 
-.lower-layout{
- display:grid;grid-template-columns:minmax(0,1fr) 335px;gap:20px;
+#weatherIcon {
+  font-size: 65px;
 }
-.destination-grid{
- display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;
-}
-.destination-card{
- position:relative;overflow:hidden;border-radius:16px;
- min-width:0;height:150px;background:#06223b;
- box-shadow:0 9px 24px #0018;
-}
-.destination-card:after{
- content:"";position:absolute;inset:35% 0 0;
- background:linear-gradient(transparent,rgba(0,0,0,.87));
-}
-.destination-card img{
- width:100%;height:100%;object-fit:cover;
- display:block;transition:transform .5s;
-}
-.destination-card:hover img{transform:scale(1.07)}
-.destination-info{
- position:absolute;z-index:1;bottom:8px;left:12px;right:9px;
-}
-.destination-info h3{font-size:15px;margin:0 0 5px}
-.destination-info p{font-size:12px;font-weight:800;color:#ffcf31;margin:0}
-.destination-info button{
- position:absolute;right:0;bottom:0;width:31px;height:31px;
- border:0;border-radius:50%;background:#0785f7;
- color:#fff;font-size:20px;
-}
-.budget-card{padding:14px 16px;align-self:stretch}
-.budget-card h3{font-size:15px;margin:0 0 12px}
-.budget-card label{display:block;font-size:12px;font-weight:700;margin:9px 0 5px}
-.budget-card input[type=range]{width:100%;accent-color:#168cff}
-.budget-card select{
- width:100%;border:0;border-radius:9px;padding:8px;
- background:#dceaf5;color:#18334b;
-}
-.calculate-button{width:100%;padding:10px;margin-top:10px;font-size:12px}
-.budget-result{
- margin:10px 0 0;min-height:54px;padding:12px;
- border-radius:10px;background:linear-gradient(110deg,#0b4770,#163c57);
- font-weight:800;font-size:15px;
-}
-.more-sections{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:13px;margin-top:20px;
-}
-.more-sections article{
- padding:17px;border-radius:15px;
- background:#ffffff0d;border:1px solid #ffffff19;
-}
-.more-sections h3{margin:0 0 6px;font-size:16px}
-.more-sections p{margin:0;color:#c6d9e8;font-size:12px;line-height:1.5}
-footer{text-align:center;background:#02182b;color:#b9d1e3;padding:19px;font-size:12px}
-.toast{
- position:fixed;z-index:20;bottom:20px;left:50%;
- transform:translateX(-50%);display:none;
- max-width:90vw;background:#f5faff;color:#102b42;
- border-radius:30px;padding:12px 19px;
- box-shadow:0 8px 28px #0005;font-size:13px;font-weight:700;
-}
-body.light .page-content{background:linear-gradient(#d9efff,#b9d9ee)}
-body.light .glass-panel{background:rgba(10,53,83,.82)}
-body.light footer{background:#d6eaf7;color:#173a55}
 
-@media(max-width:1050px){
- .navbar{gap:10px}
- .nav-links{gap:12px}
- .nav-links a{font-size:11px}
- .brand{font-size:18px}
- .booking-form{grid-template-columns:repeat(3,1fr)}
- .discover-panel{grid-template-columns:.8fr 1.2fr 1px 2fr}
- .lower-layout{grid-template-columns:1fr}
- .budget-card{max-width:none}
+#temperature {
+  font-size: 55px;
+  margin: 5px;
 }
-@media(max-width:700px){
- .navbar{height:auto;min-height:60px;flex-wrap:wrap;padding:9px 4%}
- .menu-toggle{display:block;margin-left:auto;background:#ffffff1d;border:1px solid #ffffff33;color:#fff;border-radius:8px;padding:8px 11px}
- .nav-actions{gap:5px}
- .nav-links{display:none;order:5;width:100%;height:auto;overflow:auto;padding:8px 0}
- .nav-links.open{display:flex}
- .nav-links a{height:34px}
- .login-button{font-size:0}
- .hero{min-height:590px;background-position:center}
- .hero-copy{padding:35px 6% 95px}
- .script-line{font-size:31px}
- .hero-copy h1{font-size:49px}
- .hero-plane{right:4%;top:10px;font-size:62px}
- .tagline,.explore-button{margin-left:0}
- .slider-dots{bottom:106px}
- .booking{padding:0 10px}
- .booking-tabs{width:100%}
- .tab{padding:11px 13px;font-size:11px}
- .booking-form{grid-template-columns:1fr 1fr;gap:9px;padding:11px}
- .search-button{grid-column:span 2}
- .page-content{padding:12px 3% 30px}
- .discover-panel{grid-template-columns:1fr 1.2fr;gap:12px;padding:15px}
- .discover-intro h2{font-size:19px}
- .world-map-wrap img{height:120px}
- .panel-divider{display:none}
- .quick-tools{grid-column:1/-1;border-top:1px solid #ffffff44;padding-top:10px;grid-template-columns:repeat(4,1fr)}
- .quick-tool strong{font-size:22px}
- .quick-tool b{font-size:10px}
- .quick-tool small{font-size:9px}
- .destination-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .destination-card{height:145px}
- .more-sections{grid-template-columns:1fr}
- .section-heading h2{font-size:18px}
+
+.weather-details {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 20px 0;
 }
-@media(max-width:390px){
- .round-glass{width:32px;height:32px}
- .brand{font-size:16px}
- .brand-mark{font-size:29px}
- .hero-copy h1{font-size:42px}
- .booking-form{grid-template-columns:1fr}
- .search-button{grid-column:auto}
- .quick-tools{grid-template-columns:repeat(2,1fr)}
+
+.weather-details span {
+  padding: 12px;
+  border-radius: 12px;
+  background: #ffffff18;
+  font-size: 13px;
+}
+
+.weather-card a {
+  color: #9de2ff;
+}
+
+@media(max-width:500px) {
+  .weather-card {
+    padding: 17px;
+  }
+
+  .weather-search button {
+    padding: 10px 15px;
+  }
 }
