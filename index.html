@@ -1,164 +1,210 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KARTHIK TRAVELS | World Explorer</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet"
-    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karthik Travels</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header class="navbar">
-  <a class="logo" href="#">✈ KARTHIK TRAVELS</a>
-  <button id="menuBtn" class="menu-btn">☰</button>
-  <nav id="navLinks">
-    <a href="#home">Home</a>
-    <a href="#explore">Explore</a>
-    <a href="#mapSection">World Map</a>
-    <a href="#packages">Packages</a>
-    <a href="#planner">Trip Planner</a>
-  </nav>
+<header class="hero" id="home">
+<nav class="navbar">
+<a class="brand" href="#home">
+<span class="brand-mark">✈</span>
+<span>KARTHIK<small>TRAVELS</small></span>
+</a>
+
+<button class="menu-toggle" id="menuToggle">☰</button>
+
+<div class="nav-links" id="navLinks">
+<a href="#home">⌂ Home</a>
+<a href="#destinations">Destinations⌄</a>
+<a href="#hotels">Hotels</a>
+<a href="#booking">Flights</a>
+<a href="#food">Food</a>
+<a href="#packages">Packages⌄</a>
+<a href="#more">More⌄</a>
+</div>
+
+<div class="nav-actions">
+<button class="round-glass" id="themeToggle">☾</button>
+<button class="round-glass" id="wishlistButton">♡<i>2</i></button>
+<button class="login-button" id="loginButton">👤 Login / Signup⌄</button>
+</div>
+</nav>
+
+<div class="hero-copy">
+<p class="script-line">Explore the World with</p>
+<h1>Karthik Travels</h1>
+<p class="tagline">Dream · Plan · Travel · Repeat</p>
+<a class="explore-button" href="#destinations">Explore More →</a>
+<div class="hero-plane">✈</div>
+</div>
+
+<div class="slider-dots">
+<span class="active"></span><span></span><span></span>
+</div>
+
+<section class="booking" id="booking">
+<div class="booking-tabs">
+<button class="tab active" data-kind="Flights">✈ Flights</button>
+<button class="tab" data-kind="Hotels">▣ Hotels</button>
+<button class="tab" data-kind="Food">♨ Food</button>
+<button class="tab" data-kind="Packages">▣ Packages</button>
+<button class="tab" data-kind="Honeymoon">♥ Honeymoon</button>
+</div>
+
+<form class="booking-form" id="bookingForm">
+<label class="input-group"><b>From</b><span>📍 <input required placeholder="Enter departure city"></span></label>
+<label class="input-group"><b>To</b><span>📍 <input required placeholder="Enter destination"></span></label>
+<label class="input-group"><b>Departure</b><span>▦ <input type="date" required></span></label>
+<label class="input-group"><b>Return</b><span>▦ <input type="date"></span></label>
+<label class="input-group travelers"><b>Travelers</b><span>♟
+<select>
+<option>1 Traveler</option>
+<option>2 Travelers</option>
+<option>3 Travelers</option>
+<option>4 Travelers</option>
+<option>5+ Travelers</option>
+</select></span></label>
+<button class="search-button" type="submit">⌕ Search</button>
+</form>
+</section>
 </header>
 
-<section class="hero" id="home">
-  <div class="hero-content">
-    <span class="eyebrow">YOUR WORLD. YOUR JOURNEY.</span>
-    <h1>Explore The World<br><span>Without Limits.</span></h1>
-    <p>Discover destinations, hotels, local food and unforgettable experiences.</p>
-    <a class="primary-btn" href="#explore">Start Exploring →</a>
-  </div>
-  <div class="hero-globe">🌍</div>
+<main class="page-content">
+<section class="discover-panel glass-panel" id="more">
+
+<div class="discover-intro">
+<h2>Discover<br>Popular Destinations</h2>
+<p>Explore amazing places across<br>the globe</p>
+<a class="map-button" href="#destinations">View World Map →</a>
+</div>
+
+<div class="world-map-wrap">
+<img src="https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg" alt="World map">
+<span class="map-pin pin-one">📍</span>
+<span class="map-pin pin-two">📍</span>
+<span class="map-pin pin-three">📍</span>
+<span class="map-pin pin-four">📍</span>
+<span class="map-pin pin-five">📍</span>
+</div>
+
+<div class="panel-divider"></div>
+
+<div class="quick-tools">
+<button class="quick-tool" data-message="Connect Maps API for live 3D locations.">
+<strong>🌍</strong><b>Live Map</b><small>Explore locations<br>in 3D map</small>
+</button>
+<button class="quick-tool" data-message="Connect a weather API for live weather.">
+<strong>🌤️</strong><b>Weather</b><small>Check weather<br>anywhere</small>
+</button>
+<button class="quick-tool" data-message="Currency converter selected.">
+<strong>💱</strong><b>Currency Converter</b><small>Convert all currencies</small>
+</button>
+<button class="quick-tool" data-message="Trip planner selected.">
+<strong>🗓️</strong><b>Trip Planner</b><small>Plan your perfect trip</small>
+</button>
+<button class="quick-tool" data-message="Reviews section selected.">
+<strong>⭐</strong><b>Reviews</b><small>Read & share reviews</small>
+</button>
+<button class="quick-tool" data-message="Wishlist opened.">
+<strong>💗</strong><b>Wishlist</b><small>Save your dreams</small>
+</button>
+<button class="quick-tool" data-message="Sign in to see booking history.">
+<strong>🕘</strong><b>Booking History</b><small>View past bookings</small>
+</button>
+<button class="quick-tool" data-message="Connect an AI service to enable chatbot.">
+<strong>🤖</strong><b>Chatbot</b><small>Get instant help</small>
+</button>
+</div>
 </section>
 
-<section class="section" id="explore">
-  <div class="section-heading">
-    <span>WORLD EXPLORER</span>
-    <h2>Discover Countries</h2>
-    <p>Search countries and explore their details.</p>
-  </div>
+<div class="section-heading" id="destinations">
+<div>
+<h2><span>✈</span> Top Travel Packages</h2>
+<p>Handpicked travel packages for you</p>
+</div>
+<a href="#packages">View all →</a>
+</div>
 
-  <div class="search-bar">
-    <input id="countrySearch" placeholder="Search any country...">
-    <button id="searchBtn">Search</button>
-  </div>
+<section class="lower-layout" id="packages">
+<div class="destination-grid">
 
-  <div id="countryGrid" class="country-grid">
-    <p>Loading countries...</p>
-  </div>
+<article class="destination-card">
+<img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=85" alt="Bali">
+<div class="destination-info">
+<h3>Bali, Indonesia</h3>
+<p>📍 ₹ 49,999</p>
+<button data-place="Bali, Indonesia">➜</button>
+</div>
+</article>
+
+<article class="destination-card">
+<img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=800&q=85" alt="Switzerland">
+<div class="destination-info">
+<h3>Switzerland</h3>
+<p>📍 ₹ 89,999</p>
+<button data-place="Switzerland">➜</button>
+</div>
+</article>
+
+<article class="destination-card">
+<img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=85" alt="Dubai">
+<div class="destination-info">
+<h3>Dubai</h3>
+<p>📍 ₹ 69,999</p>
+<button data-place="Dubai">➜</button>
+</div>
+</article>
+
+<article class="destination-card">
+<img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=800&q=85" alt="Goa">
+<div class="destination-info">
+<h3>Goa</h3>
+<p>📍 ₹ 29,999</p>
+<button data-place="Goa">➜</button>
+</div>
+</article>
+
+</div>
+
+<aside class="budget-card glass-panel" id="planner">
+<h3>▦ Trip Budget Calculator</h3>
+<label>Budget: <output id="budgetOutput">₹50,000</output></label>
+<input id="budget" type="range" min="5000" max="300000" step="5000" value="50000">
+<label for="tripType">Trip Type:</label>
+<select id="tripType">
+<option>International</option>
+<option>Domestic</option>
+<option>Honeymoon</option>
+<option>Family</option>
+</select>
+<button class="calculate-button" id="calculateButton">Calculate Budget</button>
+<p class="budget-result" id="budgetResult">Dream Big... ✈<br>Travel Far!</p>
+</aside>
 </section>
 
-<section class="section map-section" id="mapSection">
-  <div class="section-heading">
-    <span>INTERACTIVE MAP</span>
-    <h2>Explore The World Map</h2>
-    <p>Click anywhere on the map to explore nearby places.</p>
-  </div>
-
-  <div class="map-tools">
-    <input id="placeSearch" placeholder="Search a city or country...">
-    <button id="placeSearchBtn">Find Location</button>
-    <button id="nearbyBtn">Nearby Hotels & Food</button>
-  </div>
-  <div id="map"></div>
-  <p id="mapStatus">Choose a location on the map.</p>
-  <div id="nearbyResults" class="nearby-grid"></div>
+<section class="more-sections">
+<article id="hotels">
+<h3>🏨 Hotels</h3>
+<p>Find a comfortable stay for your next journey.</p>
+</article>
+<article id="food">
+<h3>🍽️ Food & Restaurants</h3>
+<p>Explore local food and restaurants.</p>
+</article>
+<article>
+<h3>💱 Currency Converter</h3>
+<p>Currency conversion feature.</p>
+</article>
 </section>
+</main>
 
-<section class="section" id="packages">
-  <div class="section-heading">
-    <span>TRAVEL YOUR WAY</span>
-    <h2>Popular Tour Packages</h2>
-  </div>
+<footer>© 2026 Karthik Travels · Dream · Plan · Travel · Repeat</footer>
+<div class="toast" id="toast"></div>
 
-  <div class="package-grid">
-    <article class="package-card">
-      <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=800" alt="Maldives">
-      <div class="package-info">
-        <span>BEACH HOLIDAY</span>
-        <h3>Maldives Escape</h3>
-        <p>5 Days · Beach · Resort</p>
-        <h4>From ₹35,000</h4>
-        <button class="book-package" data-name="Maldives Escape" data-price="35000">Select Package</button>
-      </div>
-    </article>
-
-    <article class="package-card">
-      <img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=800" alt="Switzerland">
-      <div class="package-info">
-        <span>MOUNTAIN HOLIDAY</span>
-        <h3>Switzerland Tour</h3>
-        <p>7 Days · Mountains · Sightseeing</p>
-        <h4>From ₹85,000</h4>
-        <button class="book-package" data-name="Switzerland Tour" data-price="85000">Select Package</button>
-      </div>
-    </article>
-
-    <article class="package-card">
-      <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800" alt="Bali">
-      <div class="package-info">
-        <span>ISLAND ADVENTURE</span>
-        <h3>Bali Adventure</h3>
-        <p>6 Days · Culture · Nature</p>
-        <h4>From ₹45,000</h4>
-        <button class="book-package" data-name="Bali Adventure" data-price="45000">Select Package</button>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section class="section planner" id="planner">
-  <div class="section-heading">
-    <span>PLAN YOUR HOLIDAY</span>
-    <h2>Build Your Trip</h2>
-    <p>Calculate an estimated travel budget.</p>
-  </div>
-
-  <form id="tripForm" class="trip-form">
-    <label>Your Name
-      <input id="travelerName" required placeholder="Enter your name">
-    </label>
-    <label>Destination
-      <input id="tripDestination" required placeholder="Enter destination">
-    </label>
-    <label>Travel Date
-      <input id="tripDate" type="date" required>
-    </label>
-    <label>Number of Travelers
-      <input id="travelers" type="number" min="1" value="1" required>
-    </label>
-    <label>Hotel Budget (per person)
-      <input id="hotelCost" type="number" min="0" value="5000">
-    </label>
-    <label>Food Budget (per person)
-      <input id="foodCost" type="number" min="0" value="2000">
-    </label>
-    <label>Travel Budget (per person)
-      <input id="travelCost" type="number" min="0" value="3000">
-    </label>
-    <button class="primary-btn" type="submit">Calculate & Save Trip</button>
-  </form>
-
-  <div id="budgetResult" class="budget-result"></div>
-</section>
-
-<section class="section dashboard">
-  <div class="section-heading">
-    <span>YOUR TRAVEL ACCOUNT</span>
-    <h2>My Saved Trips</h2>
-  </div>
-  <div id="savedTrips" class="saved-trips"></div>
-  <button id="clearTrips" class="secondary-btn">Clear Saved Trips</button>
-</section>
-
-<footer>
-  <h2>✈ KARTHIK TRAVELS</h2>
-  <p>Explore More. Travel More. Live More.</p>
-  <p>© <span id="year"></span> KARTHIK TRAVELS</p>
-</footer>
-
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
