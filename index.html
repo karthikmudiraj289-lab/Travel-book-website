@@ -1,37 +1,21 @@
-<section class="weather-section" id="weather">
-  <div class="weather-card">
-    <h2>🌤️ Live Weather</h2>
-    <p>Check weather anywhere in the world</p>
+<section id="weather">
+  <h2>Weather Forecast</h2>
 
-    <div class="weather-search">
-      <input
-        type="text"
-        id="cityInput"
-        placeholder="Enter city name..."
-      >
-      <button id="weatherSearch">Search</button>
-    </div>
+  <input
+    type="text"
+    id="cityInput"
+    placeholder="Enter city name"
+  />
 
-    <p id="weatherStatus">Search a city to see live weather.</p>
+  <button onclick="getCityWeather()">
+    Search City
+  </button>
 
-    <div id="weatherResult" class="weather-result" hidden>
-      <h3 id="weatherCity"></h3>
-      <div id="weatherIcon">🌤️</div>
-      <h1 id="temperature">--°C</h1>
-      <p id="weatherDescription"></p>
+  <button onclick="getCurrentWeather()">
+    📍 Current Location
+  </button>
 
-      <div class="weather-details">
-        <span>💧 Humidity: <b id="humidity">--</b></span>
-        <span>💨 Wind: <b id="wind">--</b></span>
-        <span>🌡️ Feels like: <b id="feelsLike">--</b></span>
-      </div>
-    </div>
-
-    <small>
-      Weather data by
-      <a href="https://open-meteo.com/" target="_blank">
-        Open-Meteo
-      </a>
-    </small>
+  <div id="weatherResult">
+    Weather details will appear here.
   </div>
 </section>
